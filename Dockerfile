@@ -27,5 +27,5 @@ COPY backend/ ./
 COPY --from=web /web/dist /app/frontend/dist
 RUN mkdir -p /data/storage /data/backups
 EXPOSE 5000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD curl -fs http://localhost:5000/api/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD curl -fs http://localhost:${PORT:-5000}/api/health || exit 1
 CMD ["node", "src/server.js"]
