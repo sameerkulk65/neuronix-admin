@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{documentNumber}}</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;padding:14mm 20mm;overflow:hidden;background:#fff}
+.b1{position:absolute;inset:5mm;border:1.4px solid #f47c20}
+.b2{position:absolute;inset:8mm;border:5px double #f47c20;opacity:.85}
+.b3{position:absolute;inset:11.5mm;border:.8px solid #f47c20}
+.wm{position:absolute;left:50%;top:48%;width:150mm;margin:-40mm 0 0 -75mm;opacity:.07}
+.c{position:relative}
+.hd{display:flex;justify-content:space-between;align-items:flex-start}.hd img{height:24mm}.hd .no{font-size:11px;color:#333;margin-top:2mm}
+.bars{margin:3mm 0 0 auto;width:55%;height:7mm;border-bottom:1.3mm solid #1b2430;background:linear-gradient(#f47c20,#f47c20) 0 0/100% 4.5mm no-repeat}
+.date{text-align:right;font-size:12px;margin-top:14mm}
+h1{text-align:center;font-size:30px;margin:10mm 0 9mm}
+p{font-size:15px;line-height:1.65;margin:0 0 6mm}
+.sg{margin-top:4mm}.sg .row{display:flex;gap:6mm;align-items:flex-end}
+.sg img.stamp{height:34mm}.sg img.sig{height:14mm;display:block}
+.qr{position:absolute;right:0;bottom:62mm;text-align:center;font-size:8px;width:30mm}.qr img{width:28mm;height:28mm}
+.org{position:absolute;left:0;right:0;bottom:25mm;text-align:center}
+.org b{font-size:19px;letter-spacing:.3px}.org i{display:block;font-size:12px;margin-top:1mm}
+.ft{position:absolute;left:0;right:0;bottom:0;border-top:1.2px solid #f47c20;padding-top:2mm;font-size:10.5px;line-height:1.5}
+.ft .cols{display:flex;gap:10mm}.ft .cols b{display:block;color:#f47c20;font-size:10.5px}
+.ft small{display:block;font-size:9px;color:#444;margin-top:2.5mm}
+</style></head><body>
+<div class="page sheet"><div class="b1"></div><div class="b2"></div><div class="b3"></div>
+{{#if company.watermark}}<img class="wm" src="{{company.watermark}}" alt="">{{/if}}
+<div class="c" style="height:100%;padding:0 4mm">
+ <div class="hd"><img src="{{company.logo}}" alt=""><div class="no">Certificate No. : {{documentNumber}}</div></div><div class="bars"></div>
+ <div class="date">Date : {{issueDateFmt}}</div>
+ <h1>{{#if (eq category "workshop")}}Certificate of Participation{{else}}Internship Completion Certificate{{/if}}</h1>
+ <p>This is to certify that <b>{{displayName}}</b>{{#if usn}} bearing USN <b>{{usn}}</b>{{/if}}{{#if collegeName}} of <b>{{collegeName}}</b>{{/if}} was employed as an intern with our company <b>{{company.name}}</b> and successfully completed <b>{{durationText}}</b> of an Internship on the title <b>{{#if projectTitle}}{{projectTitle}}{{else}}{{domain}}{{/if}}</b> from <b>{{startDateShort}} to {{endDateShort}}</b>.</p>
+ {{#if remarks}}<p>{{nl2br remarks}}</p>{{else}}<p>We found {{pronoun.object}} independent, motivated, duty bound, and a highly committed team player with strong conceptual knowledge.</p>{{/if}}
+ <p>We extend our heartfelt congratulations on completing this internship successfully. We at {{company.name}} wish {{pronoun.object}} success in {{pronoun.possessive}} endeavors.</p>
+ <p>Thank you</p>
+ <div class="sg"><b style="font-size:14px">For {{company.name}}</b><div class="row">{{#if company.authorizedStamp}}<img class="stamp" src="{{company.authorizedStamp}}" alt="">{{/if}}{{#if company.signature}}<img class="sig" src="{{company.signature}}" alt="">{{/if}}</div>
+ <div style="font-size:13px;margin-top:2mm"><b>{{signatoryName}}</b><br>{{signatoryDesignation}}</div>
+ {{#each coSigners}}<div style="font-size:12px;margin-top:3mm"><b>{{name}}</b><br>{{designation}}{{#if organisation}}, {{organisation}}{{/if}}</div>{{/each}}</div>
+ {{#if qr}}<div class="qr"><img src="{{qr}}" alt="">SCAN TO VERIFY</div>{{/if}}
+ <div class="org"><b>{{upper company.name}}</b><i>{{company.tagline}}</i></div>
+ <div class="ft" style="bottom:2mm"><div class="cols"><div style="flex:1.3"><b>ADDRESS</b>{{company.address}}</div><div><b>PHONE</b>{{company.phone}}</div><div><b>WEBSITE</b>{{company.website}}</div></div>
+ <small>Certificate No.: {{documentNumber}}{{#if verificationId}} &nbsp;|&nbsp; Verification ID: {{verificationId}}{{/if}}<br>Scan the QR code or contact {{company.phone}} / {{company.website}} to verify this certificate.</small></div>
+</div></div></body></html>

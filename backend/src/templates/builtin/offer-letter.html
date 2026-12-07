@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{documentNumber}}</title>{{> letterStyle}}</head><body>
+<div class="page sheet">{{> letterhead}}<div class="content">
+<div class="date">Date: {{issueDateFmt}}</div>
+<h1 class="title">Offer of Employment</h1>
+<p>To,<br><b>{{candidateName}}</b>{{#if address}}<br>{{nl2br address}}{{/if}}<br>Email: {{email}}{{#if phone}} | Phone: {{phone}}{{/if}}</p>
+<p>Dear {{candidateName}},</p>
+<p>We are pleased to offer you the position of <b>{{designation}}</b>{{#if department}} in the <b>{{department}}</b> department{{/if}} at <b>{{company.name}}</b> on a <b>{{employmentType}}</b> basis, on the following terms.</p>
+<table class="kv">
+<tr><td>Designation</td><td>{{designation}}</td></tr>{{#if department}}<tr><td>Department</td><td>{{department}}</td></tr>{{/if}}
+<tr><td>Employment type</td><td>{{employmentType}}</td></tr><tr><td>Date of joining</td><td>{{joiningDateFmt}}</td></tr>
+<tr><td>Work location</td><td>{{workLocation}}</td></tr><tr><td>Salary / CTC</td><td>{{salary}}</td></tr>
+{{#if probation}}<tr><td>Probation period</td><td>{{probation}}</td></tr>{{/if}}
+{{#if workingHours}}<tr><td>Working hours</td><td>{{workingHours}}</td></tr>{{/if}}
+{{#if leavePolicy}}<tr><td>Leave policy</td><td>{{nl2br leavePolicy}}</td></tr>{{/if}}</table>
+{{#if terms.length}}<p><b>Terms and conditions</b></p><ol class="cl">{{#each terms}}<li>{{#if title}}<b>{{title}}.</b> {{/if}}{{nl2br body}}</li>{{/each}}</ol>{{/if}}
+<p>Please sign and return a copy of this letter{{#if acceptByFmt}} by <b>{{acceptByFmt}}</b>{{/if}} to confirm your acceptance. We look forward to welcoming you to the team.</p>
+{{> signoff}}
+<div style="margin-top:6mm;page-break-inside:avoid"><b>Acceptance</b><p>I have read and accept the terms of this offer.</p><p style="margin-top:10mm">Signature: ______________________ &nbsp;&nbsp; Date: ______________</p></div>
+</div>{{> letterfoot}}</div></body></html>

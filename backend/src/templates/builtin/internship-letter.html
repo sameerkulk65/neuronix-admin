@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{documentNumber}}</title>{{> letterStyle}}</head><body>
+<div class="page sheet">{{> letterhead}}<div class="content">
+<div class="date">Date: {{issueDateFmt}}</div>
+<h1 class="title">Internship {{letterType}} Letter</h1>
+<p>To,<br><b>{{studentName}}</b>{{#if usn}} (USN: {{usn}}){{/if}}<br>{{collegeName}}{{#if department}}, {{department}}{{/if}}<br>Email: {{email}}{{#if phone}} | Phone: {{phone}}{{/if}}</p>
+<p><b>Subject: {{#if (eq letterType "Offer")}}Offer of internship{{else}}Confirmation of internship{{/if}} - {{domain}}</b></p>
+<p>Dear {{studentName}},</p>
+{{#if (eq letterType "Offer")}}
+<p>We are pleased to offer you an internship at <b>{{company.name}}</b> in the domain of <b>{{domain}}</b> in the role of <b>{{role}}</b>. This offer is based on the interest and potential you showed in our selection process.</p>
+{{else}}
+<p>This is to confirm that you have been accepted as an intern at <b>{{company.name}}</b> in the domain of <b>{{domain}}</b> in the role of <b>{{role}}</b>.</p>
+{{/if}}
+<table class="kv">
+<tr><td>Internship domain</td><td>{{domain}}</td></tr><tr><td>Role</td><td>{{role}}</td></tr>
+{{#if projectTitle}}<tr><td>Project title</td><td>{{projectTitle}}</td></tr>{{/if}}
+<tr><td>Start date</td><td>{{startDateFmt}}</td></tr><tr><td>End date</td><td>{{endDateFmt}}</td></tr>
+<tr><td>Duration</td><td>{{durationText}}</td></tr><tr><td>Mode</td><td>{{mode}}</td></tr>
+<tr><td>Stipend</td><td>{{stipend}}</td></tr></table>
+<p>During the internship you will work under the guidance of our team, follow the Company's policies, and keep all Company and client information confidential. On satisfactory completion you will be issued an internship completion certificate.</p>
+<p>We welcome you to {{company.name}} and wish you a rewarding learning experience.</p>
+{{> signoff}}
+</div>{{> letterfoot}}</div></body></html>

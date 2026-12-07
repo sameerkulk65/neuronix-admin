@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{{documentNumber}}</title>{{> letterStyle}}
+<style>.two{display:flex;gap:8mm;margin-top:8mm;page-break-inside:avoid}.two>div{flex:1;min-height:38mm}.two .ln{border-top:1px solid #1b2430;margin-top:16mm;padding-top:1.5mm}h2.h{font-size:13px;margin:5mm 0 2mm;color:#0b1f3a;border-bottom:1px solid #cfd6e2;padding-bottom:1mm}</style></head><body>
+<div class="page sheet">{{> letterhead}}<div class="content">
+<h1 class="title" style="margin-top:6mm">MEMORANDUM OF UNDERSTANDING</h1>
+<p style="text-align:center">between<br><b>{{firstPartyName}}</b><br>and<br><b>{{secondPartyName}}</b></p>
+<p>This Memorandum of Understanding ("MOU") is made on <b>{{agreementDateFmt}}</b>{{#if agreementPlace}} at <b>{{agreementPlace}}</b>{{/if}}, between:</p>
+<p><b>1. {{firstPartyName}}</b>, having its address at {{firstPartyAddress}}, represented by <b>{{firstPartyRep}}</b>{{#if firstPartyDesignation}}, {{firstPartyDesignation}}{{/if}} (the "First Party");</p>
+<p><b>2. {{secondPartyName}}</b>, having its address at {{secondPartyAddress}}, represented by <b>{{secondPartyRep}}</b>{{#if secondPartyDesignation}}, {{secondPartyDesignation}}{{/if}} (the "Second Party").</p>
+<p>The First Party and the Second Party are together called the "Parties".</p>
+<h2 class="h">1. Purpose</h2><p>{{nl2br purpose}}</p>
+<h2 class="h">2. Scope of collaboration</h2><ol class="cl">{{#each scopeItems}}<li>{{this}}</li>{{/each}}</ol>
+{{#if firstPartyRoleItems.length}}<h2 class="h">3. Roles and responsibilities of the First Party</h2><ol class="cl">{{#each firstPartyRoleItems}}<li>{{this}}</li>{{/each}}</ol>{{/if}}
+{{#if secondPartyRoleItems.length}}<h2 class="h">4. Roles and responsibilities of the Second Party</h2><ol class="cl">{{#each secondPartyRoleItems}}<li>{{this}}</li>{{/each}}</ol>{{/if}}
+<h2 class="h">5. Duration</h2><p>This MOU is effective from <b>{{effectiveDateFmt}}</b>{{#if expiryDate}} and expires on <b>{{expiryDateFmt}}</b>{{/if}}, for a period of <b>{{duration}}</b>, unless ended earlier or extended in writing by both Parties.</p>
+{{#if clauses.length}}<h2 class="h">6. Terms and conditions</h2><ol class="cl">{{#each clauses}}<li>{{#if title}}<b>{{title}}.</b> {{/if}}{{nl2br body}}</li>{{/each}}</ol>{{/if}}
+<h2 class="h">7. Termination</h2><p>{{nl2br termination}}</p>
+<p>The Parties have signed this MOU on the date first written above.</p>
+<div class="two"><div><b>For {{firstPartyName}}</b><br>{{#if company.stamp}}<img src="{{company.stamp}}" style="height:22mm" alt="">{{/if}}<div class="ln"><b>{{firstPartyRep}}</b><br>{{firstPartyDesignation}}</div></div>
+<div><b>For {{secondPartyName}}</b><div class="ln" style="margin-top:28mm"><b>{{secondPartyRep}}</b><br>{{secondPartyDesignation}}</div></div></div>
+{{#if witness1}}<div class="two"><div><b>Witness 1</b><div class="ln" style="margin-top:10mm">{{witness1}}</div></div><div><b>Witness 2</b><div class="ln" style="margin-top:10mm">{{witness2}}</div></div></div>{{/if}}
+</div>{{> letterfoot}}</div></body></html>

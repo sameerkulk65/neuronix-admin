@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Quotation {{documentNumber}}</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#0b1f3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;min-height:297mm;background:#f6f8fb;position:relative;padding:0 14mm 16mm 14mm;border-left:3mm solid #0b1f3a;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.top{background:#0b1f3a;margin:0 -14mm 0 -14mm;padding:5mm 14mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1mm solid #f47c20}
+.top img{height:17mm;background:#fff;border-radius:3mm;padding:2mm 4mm}
+.top .t{color:#fff;text-align:right}.top .t b{font-size:17px;letter-spacing:.5px}.top .t span{display:block;font-size:10px;color:#b6c2d4;margin-top:1mm}
+.meta{display:flex;gap:3mm;margin:7mm 0 5mm}
+.meta div{flex:1;background:#fff;border:1px solid #dfe5ee;border-radius:2mm;padding:2.5mm 3.5mm}
+.meta small{display:block;color:#6b7a90;font-size:8.5px}.meta b{font-size:11.5px}
+.parties{display:flex;gap:4mm;margin-bottom:5mm}
+.card{flex:1;background:#fff;border:1px solid #dfe5ee;border-radius:2mm;overflow:hidden}
+.card h4{margin:0;background:#0b1f3a;color:#fff;font-size:10px;padding:2.5mm 3.5mm;border-bottom:1mm solid #f47c20}
+.card .b{padding:3.5mm;line-height:1.6;font-size:10.5px}.card .b strong{font-size:14px;display:block;margin-bottom:1mm}
+table.items{width:100%;border-collapse:collapse;background:#fff}
+table.items th{background:#0b1f3a;color:#fff;text-align:left;font-size:10px;padding:3mm}
+table.items td{padding:3mm;border-bottom:1px solid #dfe5ee;vertical-align:top}
+.r{text-align:right!important}
+table.items td.l{text-align:right;color:#374357}
+table.items tr.total td{background:#0b1f3a;color:#fff;font-weight:bold;font-size:13px;border:0}
+.words{background:#fff;border:1px solid #dfe5ee;border-radius:2mm;padding:2.5mm 3.5mm;margin:5mm 0}
+.words small{display:block;color:#6b7a90;font-size:8.5px}.words b{font-size:12px}
+h3.sec{font-size:13px;margin:5mm 0 2mm}
+table.pay{width:100%;border-collapse:collapse;background:#fff}
+table.pay th{background:#0b1f3a;color:#fff;text-align:left;font-size:10px;padding:3mm}
+table.pay td{padding:3mm;border-bottom:1px solid #dfe5ee}
+.warn{color:#c2410c;font-weight:bold}
+.bottom{display:flex;gap:6mm;margin-top:6mm;align-items:flex-start}
+.bank{flex:1.1}.bank .b{background:#fff;border:1px solid #dfe5ee;border-radius:2mm;padding:3.5mm;line-height:1.9}
+.sign{flex:1}.sign .b{height:38mm;position:relative;padding:3mm}
+.sign .stamp{height:30mm;position:absolute;left:4mm;top:4mm}
+.sign .sg{position:absolute;right:5mm;bottom:5mm;width:48mm;text-align:center;border-top:1px solid #0b1f3a;padding-top:1.5mm;font-size:10px}
+.sign .sg img{position:absolute;bottom:100%;left:50%;margin-left:-15mm;height:12mm}
+.note{font-style:italic;color:#6b7a90;margin-top:3mm}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;border-top:1px solid #c9d1de;padding-top:2.5mm;color:#6b7a90;font-size:9px;display:flex;justify-content:space-between}
+h2.tc{font-size:19px;margin:9mm 0 4mm;padding-bottom:2mm;border-bottom:2px solid #dfe5ee}h2.tc i{font-style:normal;color:#f47c20}
+.clause{display:flex;background:#fff;border-bottom:1px solid #dfe5ee;padding:3mm 3mm 3mm 0;font-size:10px;line-height:1.5;page-break-inside:avoid}
+.clause .n{width:12mm;text-align:center;color:#f47c20;font-weight:bold;flex:none}
+.sig2{display:flex;gap:4mm;margin-top:7mm;page-break-inside:avoid}
+.sig2 .card .b{height:28mm;position:relative}.sig2 .line{position:absolute;left:3.5mm;right:40mm;bottom:9mm;border-top:1px solid #0b1f3a;padding-top:1.5mm;font-size:10px;font-weight:bold}
+.sig2 .stamp{position:absolute;right:4mm;top:4mm;height:22mm}
+.sig2 .seal{position:absolute;right:5mm;top:5mm;width:19mm;height:19mm;border:1px dashed #9aa6b8;border-radius:50%;text-align:center;line-height:19mm;color:#6b7a90;font-size:9px}
+.wm{position:absolute;left:50%;top:50%;width:150mm;margin:-40mm 0 0 -75mm;opacity:.05;z-index:0}
+</style></head><body>
+<div class="page sheet">
+ <div class="top"><img src="{{company.logo}}" alt=""><div class="t"><b>QUOTATION</b><span>{{optionLabel}}</span></div></div>
+ <div class="meta">
+  <div><small>Quotation No.</small><b>{{documentNumber}}</b></div>
+  <div><small>Quotation Date</small><b>{{quotationDateFmt}}</b></div>
+  <div><small>Place of Supply</small><b>{{placeOfSupply}}</b></div>
+  <div><small>Valid until</small><b>{{validUntilFmt}}</b></div>
+ </div>
+ <div class="parties">
+  <div class="card"><h4>Billed by</h4><div class="b"><strong>{{company.name}}</strong>{{nl2br company.address}}<br>Phone: {{company.phone}}<br>Email: {{company.email}}<br>Web: {{company.website}}<br>GSTIN: {{#if company.gstin}}{{company.gstin}}{{else}}____________________{{/if}}</div></div>
+  <div class="card"><h4>Billed to</h4><div class="b"><strong>{{clientName}}</strong>{{#if contactPerson}}Attn: {{contactPerson}}<br>{{/if}}{{#if address}}{{nl2br address}}{{else}}Address: ______________________{{/if}}<br>Phone: {{#if phone}}{{phone}}{{else}}______________________{{/if}}{{#if email}}<br>Email: {{email}}{{/if}}<br>GSTIN: {{#if clientGstin}}{{clientGstin}}{{else}}____________________{{/if}}</div></div>
+ </div>
+ {{#if projectName}}<div style="margin-bottom:3mm;font-size:12px"><b>Project / service:</b> {{projectName}}{{#if description}}<div style="color:#374357;margin-top:1mm">{{nl2br description}}</div>{{/if}}</div>{{/if}}
+ <table class="items">
+  <tr><th style="width:8mm">#</th><th>Description</th><th style="width:20mm">SAC</th><th style="width:12mm" class="r">Qty</th><th style="width:26mm" class="r">Rate (₹)</th><th style="width:30mm" class="r">Amount (₹)</th></tr>
+  {{#each lines}}<tr><td>{{no}}</td><td>{{nl2br description}}</td><td>{{sac}}</td><td class="r">{{quantity}}</td><td class="r">{{money unitPrice}}</td><td class="r">{{money amount}}</td></tr>{{/each}}
+  <tr><td colspan="5" class="l">Sub-total</td><td class="r">{{money subtotal}}</td></tr>
+  {{#if hasDiscount}}<tr><td colspan="5" class="l">Discount</td><td class="r">-{{money discountApplied}}</td></tr>{{/if}}
+  <tr><td colspan="5" class="l">Taxable value</td><td class="r">{{money taxable}}</td></tr>
+  {{#if intraState}}<tr><td colspan="5" class="l">CGST @ {{halfGstPercent}}%</td><td class="r">{{money cgst}}</td></tr>
+  <tr><td colspan="5" class="l">SGST @ {{halfGstPercent}}%</td><td class="r">{{money sgst}}</td></tr>{{else}}<tr><td colspan="5" class="l">IGST @ {{gstPercent}}%</td><td class="r">{{money igst}}</td></tr>{{/if}}
+  {{#if roundOff}}<tr><td colspan="5" class="l">Round off</td><td class="r">{{money roundOff}}</td></tr>{{/if}}
+  <tr class="total"><td colspan="5" class="r">TOTAL (inclusive of GST)</td><td class="r">₹ {{money grandTotal}}</td></tr>
+ </table>
+ <div class="words"><small>Amount in words</small><b>{{amountInWords}}</b></div>
+ <h3 class="sec">Payment schedule</h3>
+ <table class="pay">
+  <tr><th>Stage</th><th>When</th><th class="r">Amount (₹)</th></tr>
+  <tr><td><b>Advance ({{advancePercent}}%)</b>{{#if advanceNote}} - <span class="warn">{{advanceNote}}</span>{{/if}}</td><td>On acceptance, before work starts</td><td class="r">{{advanceAmountFmt}}</td></tr>
+  <tr><td><b>Balance ({{subtract100 advancePercent}}%)</b></td><td>{{#if paymentTerms}}{{paymentTerms}}{{else}}Within 7 days of delivery{{/if}}</td><td class="r">{{balanceAmountFmt}}</td></tr>
+  {{#if hasRenewal}}<tr><td><b>Annual renewal</b> (from year 2, if there is no change in the system)</td><td>Before each anniversary</td><td class="r">{{money renewalFee}} + GST</td></tr>{{/if}}
+ </table>
+ <div class="bottom">
+  <div class="bank"><h3 class="sec" style="margin-top:0">Bank details</h3><div class="b">Account name: <b>{{company.bankAccountName}}</b><br>Bank &amp; branch: {{#if company.bankName}}{{company.bankName}}{{else}}____________________{{/if}}<br>Account No.: {{#if company.bankAccountNo}}{{company.bankAccountNo}}{{else}}____________________{{/if}}<br>IFSC: {{#if company.bankIfsc}}{{company.bankIfsc}}{{else}}______________{{/if}} &nbsp; UPI: {{#if company.upi}}{{company.upi}}{{else}}____________{{/if}}</div>
+   <div class="note">This quotation is subject to the Terms and Conditions overleaf.</div></div>
+  <div class="sign"><div class="card"><h4>For {{company.name}}</h4><div class="b">{{#if company.stamp}}<img class="stamp" src="{{company.stamp}}" alt="">{{/if}}<div class="sg">{{#if company.signature}}<img src="{{company.signature}}" alt="">{{/if}}<b>{{signatoryName}}</b> | {{signatoryDesignation}}</div></div></div></div>
+ </div>
+ <div class="foot"><span>{{company.name}} | {{company.email}} | {{company.phone}} | {{company.website}}</span><span>Computer-generated quotation</span></div>
+</div>
+{{#if terms.length}}
+<div class="page sheet">
+ <div class="top"><img src="{{company.logo}}" alt=""><div class="t"><b>Terms and Conditions</b><span>Quotation No. {{documentNumber}} | {{clientName}}</span></div></div>
+ <h2 class="tc"><i>B</i> Terms and Conditions</h2>
+ {{#each terms}}<div class="clause"><div class="n">{{inc @index}}</div><div><b>{{title}}.</b> {{nl2br body}}</div></div>{{/each}}
+ <div class="sig2">
+  <div class="card" style="flex:1"><h4>For {{company.name}}</h4><div class="b" style="padding:3.5mm;height:30mm;position:relative"><small style="color:#6b7a90">Authorised signatory</small>{{#if company.stamp}}<img class="stamp" src="{{company.stamp}}" alt="">{{/if}}<div class="line">{{signatoryName}}, {{signatoryDesignation}}</div></div></div>
+  <div class="card" style="flex:1"><h4>Accepted by Client</h4><div class="b" style="padding:3.5mm;height:30mm;position:relative"><small style="color:#6b7a90">Signature &amp; seal</small><div class="seal">Seal</div><div class="line">Name: ________________<br>Date: ________________</div></div></div>
+ </div>
+ <div class="foot"><span>{{company.name}} | {{company.email}} | {{company.phone}} | {{company.website}}</span><span>Computer-generated quotation</span></div>
+</div>
+{{/if}}
+</body></html>
