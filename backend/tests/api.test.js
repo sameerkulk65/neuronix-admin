@@ -74,3 +74,31 @@ test('list, search, status, edit and delete', async () => {
   assert.strictEqual((await api('DELETE', `/api/documents/${id}`)).status, 200);
   assert.strictEqual((await api('GET', `/api/documents/${id}`)).status, 404);
 });
+
+test('project billing: advance, instalments and balance', async () => {
+  token = token || (await api('POST', '/api/auth/login', { email: 'admin@neuronix.local', password: 'ChangeMe@12345' })).body.token;
+  assert.strictEqual((await api('POST', '/api/projects', { name: 'X', clientName: 'Y', totalAmount: 0 })).status, 400);
+  assert.strictEqual((await api('POST', '/api/projects', { name: 'X', clientName: 'Y', totalAmount: 1000, advanceAmount: 2000 })).status, 400);
+  const c = await api('POST', '/api/projects', { name: 'Website', clientName: 'Acme', totalAmount: 50000, advanceAmount: 20000 });
+  assert.strictEqual(c.status, 201);
+  const id = c.body._id;
+  assert.strictEqual(c.body.balance, 50000);
+  assert.strictEqual(c.body.paymentStatus, 'Unpaid');
+  let r = await api('POST', `/api/projects/${id}/payments`, { amount: 20000, date: '2026-12-01' });
+  assert.strictEqual(r.status, 201);
+  assert.strictEqual(r.body.payments[0].type, 'Advance');
+  assert.strictEqual(r.body.balance, 30000);
+  assert.strictEqual(r.body.advanceRemaining, 0);
+  assert.strictEqual(r.body.paymentStatus, 'Partially paid');
+  assert.strictEqual((await api('POST', `/api/projects/${id}/payments`, { amount: 30000.01 })).status, 400);   // overpayment
+  assert.strictEqual((await api('PUT', `/api/projects/${id}`, { totalAmount: 10000 })).status, 400);          // below received
+  r = await api('POST', `/api/projects/${id}/payments`, { amount: 30000, type: 'Final' });
+  assert.strictEqual(r.body.paymentStatus, 'Paid');
+  assert.strictEqual(r.body.balance, 0);
+  const s = (await api('GET', '/api/projects/summary')).body;
+  assert.ok(s.received >= 50000);
+  r = await api('DELETE', `/api/projects/${id}/payments/${r.body.payments[0]._id}`);
+  assert.strictEqual(r.body.balance, 30000);
+  assert.strictEqual((await api('DELETE', `/api/projects/${id}`)).status, 200);
+  assert.strictEqual((await api('GET', `/api/projects/${id}`)).status, 404);
+});

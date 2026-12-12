@@ -5,5 +5,6 @@ module.exports = {
   GeneratedDocument: require('./GeneratedDocument'),
   AuditLog: require('./AuditLog'),
   Counter: require('./Counter'),
+  Project: require('./Project'),
   docModels: require('./documentModels'),
 };

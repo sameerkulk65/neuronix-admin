@@ -85,3 +85,8 @@ export function PagePreview({ html, landscape }) {
     <iframe title="preview" sandbox="" srcDoc={html} className="w-full rounded-lg border border-navy-100 bg-gray-200" style={{ height: landscape ? '70vh' : '80vh' }} />
   );
 }
+
+export const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const PAY = { Unpaid: 'bg-red-100 text-red-700', 'Partially paid': 'bg-amber-100 text-amber-800', Paid: 'bg-emerald-100 text-emerald-800' };
+export const PayBadge = ({ status }) => <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAY[status] || ''}`}>{status}</span>;
+export const ProgressBar = ({ pct }) => <div className="h-2 w-full overflow-hidden rounded-full bg-navy-100"><div className="h-full rounded-full bg-gold-500" style={{ width: `${pct}%` }} /></div>;

@@ -5,6 +5,8 @@ import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import DocumentForm from './pages/DocumentForm.jsx';
 import Documents from './pages/Documents.jsx';
+import Projects from './pages/Projects.jsx';
+import ProjectDetail from './pages/ProjectDetail.jsx';
 import Templates from './pages/Templates.jsx';
 import Settings from './pages/Settings.jsx';
 import AuditLog from './pages/AuditLog.jsx';
@@ -22,6 +24,8 @@ export default function App() {
           <Route path="/create/:category" element={<DocumentForm />} />
           <Route path="/documents/:id/edit" element={<DocumentForm />} />
           <Route path="/documents" element={<Documents />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/templates" element={<Templates />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/audit" element={<AuditLog />} />

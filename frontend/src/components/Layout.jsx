@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Files, LayoutTemplate, Settings, ScrollText, LogOut, Menu, Plus, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, Files, LayoutTemplate, Settings, ScrollText, LogOut, Menu, Plus, ChevronDown, Wallet } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
 import { api } from '../api.js';
 import { DocIcon } from './ui.jsx';
@@ -20,13 +20,14 @@ export default function Layout() {
     <div className="min-h-screen lg:flex">
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={close} />}
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-navy-900 p-4 transition lg:static ${open ? '' : '-translate-x-full lg:translate-x-0'}`}>
-        <div className="mb-6 flex items-center gap-3 px-2 py-2">
-          <div className="grid h-10 w-10 place-items-center rounded-lg bg-gold-500 font-serif text-lg font-bold text-navy-950">N</div>
-          <div><div className="font-serif text-lg font-bold leading-none text-white">Neuronix</div><div className="mt-1 text-[10px] uppercase tracking-[0.2em] text-gold-300">Administration</div></div>
+        <div className="mb-6 px-1 py-1">
+          <img src="/logo.png" alt="Neuronix Technology" className="w-full rounded-lg bg-white p-1.5" />
+          <div className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-gold-300">Administration</div>
         </div>
         <nav className="space-y-1" onClick={close}>
           <NavLink to="/" end className={link}><LayoutDashboard size={18} />Dashboard</NavLink>
           <NavLink to="/documents" className={link}><Files size={18} />Documents</NavLink>
+          <NavLink to="/projects" className={link}><Wallet size={18} />Projects &amp; billing</NavLink>
           <NavLink to="/templates" className={link}><LayoutTemplate size={18} />Templates</NavLink>
         </nav>
         <div className="mb-2 mt-6 px-3 text-[11px] font-semibold uppercase tracking-widest text-gold-300">Create</div>

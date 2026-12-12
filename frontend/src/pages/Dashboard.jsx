@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { api } from '../api.js';
-import { DocIcon, PageHeader, StatusBadge, fmtDate, fmtDateTime } from '../components/ui.jsx';
+import { DocIcon, PageHeader, StatusBadge, fmtDate, fmtDateTime, inr } from '../components/ui.jsx';
 
 export default function Dashboard() {
   const { types } = useOutletContext();
   const [range, setRange] = useState({ from: '', to: '' });
   const [d, setD] = useState(null);
   const [err, setErr] = useState('');
+  const [bill, setBill] = useState(null);
+  useEffect(() => { api.get('/projects/summary').then(setBill).catch(() => {}); }, []);
 
   useEffect(() => {
     const q = new URLSearchParams(Object.entries(range).filter(([, v]) => v)).toString();
@@ -43,6 +45,15 @@ export default function Dashboard() {
           </Link>
         ))}
       </div>
+
+      {bill && (
+        <Link to="/projects" className="card mt-4 grid gap-4 p-5 transition hover:shadow-md sm:grid-cols-4">
+          <div><div className="text-xs font-semibold uppercase tracking-wide text-navy-700">Project billing</div><div className="mt-2 text-sm text-navy-700">{bill.projects} active project{bill.projects === 1 ? '' : 's'}</div></div>
+          <div><div className="text-xs text-navy-700">Total billed</div><div className="font-serif text-xl font-bold">{inr(bill.billed)}</div></div>
+          <div><div className="text-xs text-navy-700">Received</div><div className="font-serif text-xl font-bold text-emerald-700">{inr(bill.received)}</div></div>
+          <div><div className="text-xs text-navy-700">Outstanding</div><div className="font-serif text-xl font-bold text-red-600">{inr(bill.outstanding)}</div></div>
+        </Link>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="card p-5 lg:col-span-2">

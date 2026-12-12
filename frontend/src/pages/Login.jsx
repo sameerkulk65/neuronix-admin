@@ -18,7 +18,7 @@ export default function Login() {
     <div className="grid min-h-screen place-items-center bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-4">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-xl bg-navy-900 font-serif text-2xl font-bold text-gold-400">N</div>
+          <img src="/logo.png" alt="Neuronix Technology" className="mx-auto mb-3 h-16 w-auto" />
           <h1 className="font-serif text-2xl font-bold text-navy-900">Neuronix Admin</h1>
           <p className="text-sm text-navy-700/70">Sign in to the document portal</p>
           <div className="mx-auto mt-3 h-0.5 w-12 bg-gold-500" />
