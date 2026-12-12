@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useState } from 'react';
-import { X, CheckCircle2, AlertCircle, FileText, Mail, Award, Briefcase, Handshake } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, FileText, Mail, Award, Briefcase, Handshake, ScrollText } from 'lucide-react';
 
-const Icons = { FileText, Mail, Award, Briefcase, Handshake };
+const Icons = { FileText, Mail, Award, Briefcase, Handshake, ScrollText };
 
 export const DocIcon = ({ name, ...p }) => { const I = Icons[name] || Icons.FileText; return <I {...p} />; };
 

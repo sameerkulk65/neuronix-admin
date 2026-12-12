@@ -17,7 +17,7 @@ function sources(def) {
   const out = def.fields.map((f) => ({ path: f.key, label: f.label, group: 'Form field' }));
   for (const k of ['name', 'address', 'phone', 'email', 'website', 'gstin', 'cin', 'signatoryName', 'signatoryDesignation', 'logo', 'signature', 'stamp'])
     out.push({ path: `company.${k}`, label: `Company ${k}`, group: 'Company' });
-  const extra = { quotation: ['subtotal', 'taxable', 'gstAmount', 'cgst', 'sgst', 'igst', 'grandTotal', 'amountInWords', 'advanceAmount', 'balanceAmount'], internshipCertificate: ['durationText', 'displayName', 'qr', 'verifyUrl'], internshipLetter: ['durationText'], mou: ['scopeItems'] };
+  const extra = { quotation: ['subtotal', 'taxable', 'gstAmount', 'cgst', 'sgst', 'igst', 'grandTotal', 'amountInWords', 'advanceAmount', 'balanceAmount'], internshipCertificate: ['durationText', 'displayName', 'qr', 'verifyUrl'], internshipLetter: ['durationText'], mou: ['scopeItems'], proposal: ['offerItems', 'sectionList'] };
   for (const k of extra[def.key] || []) out.push({ path: `computed.${k}`, label: k, group: 'Calculated' });
   out.push({ path: 'today', label: 'Today (formatted)', group: 'Calculated' });
   return out;

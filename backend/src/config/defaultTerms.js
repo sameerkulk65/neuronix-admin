@@ -33,4 +33,32 @@ const mouClauses = [
   ['General Provisions', 'This MOU is the whole understanding between the Parties on this subject. It may be changed only by a written document signed by both Parties. Nothing in this MOU makes the Parties partners, joint venturers or agents of each other.'],
 ].map(([title, body]) => ({ title, body }));
 
-module.exports = { quotationTerms, offerTerms, mouClauses };
+const proposalTracks = [
+  ['Full Stack Development', 'HTML, CSS and JavaScript; React for the front end; Node.js and REST APIs for the back end; MongoDB or MySQL databases; Git and deployment', 'College or student portal, e-commerce site, or booking system'],
+  ['Cybersecurity', 'Networking and security basics; OWASP Top 10 web vulnerabilities; vulnerability assessment; secure coding; ethical and legal practice', 'Security assessment report of a web application, or a secure login system'],
+  ['AI/ML Development', 'Python for data work; data cleaning and visualisation; machine learning with scikit-learn; introduction to deep learning and NLP; model deployment', 'Prediction or classification model, or an AI chatbot'],
+  ['QA: Manual and Automation', 'SDLC and STLC; test cases and bug reports; Selenium test automation; API testing with Postman; test reporting', 'Complete test suite for a web application, with manual and automated tests'],
+].map(([track, learn, sample]) => ({ track, learn, sample }));
+
+const proposalSteps = [
+  ['Enrolment', 'Students choose one track and register with the Institution\'s coordinator.'],
+  ['Training on campus', 'Neuronix trainers deliver the concepts and hands-on sessions at your college, with labs and practice tasks.'],
+  ['Project work', 'Each student or small team picks a project in the track and builds it with guidance, regular reviews and feedback from our trainers.'],
+  ['Evaluation', 'A final review and project presentation, assessed on technical skill, project quality, problem-solving and teamwork.'],
+  ['Certification', 'Internship and project completion certificates, and a project report for the Institution on request.'],
+].map(([title, body]) => ({ title, body }));
+
+const proposalSections = [
+  ['Fees', 'The program fee is Rs 1,500 to Rs 2,000 per student, with the exact amount for each track and batch confirmed in writing with the Institution before enrolment. The fee covers training, project guidance and certification. Neuronix trainers travel to your college, so students do not need to travel to us.'],
+  ['Responsibilities', 'Neuronix Technology will provide the trainers, the training content and project guidance, evaluate the projects and issue the certificates.\nThe Institution will nominate a coordinator, provide classrooms or labs with systems and internet access, enrol interested students, and allot suitable time for the sessions.'],
+  ['Next Steps', 'If this proposal is acceptable, we request a convenient date to meet you, so that we can agree the tracks, batches, schedule and fees. We would be glad to start the program in the coming term and look forward to working with you.'],
+].map(([title, body]) => ({ title, body }));
+
+const proposalOfferings = [
+  'Internship and training in four tracks: Full Stack Development, Cybersecurity, AI/ML Development, and QA (Manual and Automation).',
+  'Our trainers come to your college and train the students on campus, with hands-on practice in every session.',
+  'Each student completes a project in the chosen track, guided and reviewed by our trainers, which can be submitted as the BCA project and internship work, as the Institution\'s rules permit.',
+  'Internship and project completion certificates from Neuronix Technology for students who complete the program.',
+].join('\n');
+
+module.exports = { quotationTerms, offerTerms, mouClauses, proposalTracks, proposalSteps, proposalSections, proposalOfferings };

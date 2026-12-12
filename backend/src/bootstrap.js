@@ -10,6 +10,7 @@ const BUILTINS = [
   { category: 'internshipLetter', name: 'Neuronix Internship Letter', file: 'internship-letter.html', description: 'Letterhead internship offer / confirmation letter.' },
   { category: 'internshipCertificate', name: 'Neuronix Internship Certificate', file: 'certificate.html', description: 'Bordered completion certificate with seal and verification QR.' },
   { category: 'offerLetter', name: 'Neuronix Offer Letter', file: 'offer-letter.html', description: 'Letterhead employment offer letter.' },
+  { category: 'proposal', name: 'Neuronix Proposal', file: 'proposal.html', description: 'Branded proposal with header band, training tracks table and signature block.' },
   { category: 'mou', name: 'Neuronix MOU', file: 'mou.html', description: 'Structured MOU with clauses and signature blocks.' },
 ];
 

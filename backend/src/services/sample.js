@@ -7,6 +7,7 @@ const SAMPLES = {
   internshipLetter: { studentName: 'Sample Student', usn: '2XX24CS000', collegeName: 'Sample College of Engineering', department: 'Computer Science', email: 'student@example.com', phone: '+91 90000 00000', domain: 'Web Development', role: 'Intern', startDate: todayISO(), endDate: addDaysISO(todayISO(), 90) },
   internshipCertificate: { studentName: 'Sample Student', usn: '2XX24CS000', collegeName: 'Sample College of Engineering', domain: 'Web Development', projectTitle: 'Sample Project Title', startDate: addDaysISO(todayISO(), -90), endDate: todayISO(), verificationId: 'NT-SAMPLE-0000-0000' },
   offerLetter: { candidateName: 'Sample Candidate', email: 'candidate@example.com', phone: '+91 90000 00000', address: '1 Sample Street, Bijapur', designation: 'Software Engineer', department: 'Engineering', joiningDate: addDaysISO(todayISO(), 15), salary: '₹3,60,000 per annum' },
+  proposal: { recipientName: 'Prof. Sample Name', recipientDesignation: 'Principal', recipientOrganization: 'Sample College' },
   mou: { secondPartyName: 'Sample College', secondPartyAddress: 'Sample Road, Karnataka', secondPartyRep: 'Dr. Sample', secondPartyDesignation: 'Principal', purpose: 'To collaborate on student training and internships.', scope: 'Industry training\nInternships\nProject guidance', firstPartyRoles: 'Provide mentors\nIssue certificates', secondPartyRoles: 'Nominate students\nProvide facilities' },
 };
 

@@ -5,7 +5,7 @@
  *
  * Field types: text | textarea | date | number | email | tel | select | bool | items | clauses | people
  */
-const { quotationTerms, offerTerms, mouClauses } = require('./defaultTerms');
+const { quotationTerms, offerTerms, mouClauses, proposalTracks, proposalSteps, proposalSections, proposalOfferings } = require('./defaultTerms');
 
 const SIGNATORY = [
   { key: 'signatoryName', label: 'Authorized signatory', type: 'text', required: true, fromCompany: 'signatoryName', section: 'Signatory' },
@@ -204,6 +204,41 @@ const docTypes = {
       { key: 'termination', label: 'Termination conditions', type: 'textarea', required: true, default: 'Either Party may end this MOU by giving the other 60 days\' written notice. A Party may end it immediately by written notice if the other Party materially breaches it and does not remedy the breach within 15 days.', section: 'Clauses' },
       { key: 'witness1', label: 'Witness 1 name', type: 'text', section: 'Witnesses' },
       { key: 'witness2', label: 'Witness 2 name', type: 'text', section: 'Witnesses' },
+    ],
+  },
+  proposal: {
+    key: 'proposal',
+    label: 'Proposal',
+    plural: 'Proposals',
+    model: 'Proposal',
+    icon: 'ScrollText',
+    numberFormat: 'YEAR',
+    numberPrefix: 'NT/PR',
+    numberPad: 3,
+    dateField: 'proposalDate',
+    titleField: 'recipientOrganization',
+    fields: [
+      NUMBER_FIELD('Proposal reference number'),
+      { key: 'proposalDate', label: 'Proposal date', type: 'date', required: true, default: 'today', section: 'Reference' },
+      { key: 'subject', label: 'Proposal title', type: 'text', required: true, default: 'Internship and Project Completion Training for BCA Students', section: 'Reference' },
+      { key: 'mode', label: 'Mode', type: 'text', default: 'On campus, delivered by Neuronix trainers', section: 'Reference' },
+      { key: 'recipientName', label: 'Submitted to (name)', type: 'text', required: true, section: 'Recipient' },
+      { key: 'recipientDesignation', label: 'Designation', type: 'text', section: 'Recipient' },
+      { key: 'recipientOrganization', label: 'Organization', type: 'text', required: true, section: 'Recipient' },
+      { key: 'salutation', label: 'Salutation', type: 'text', default: 'Respected Madam,', section: 'Introduction' },
+      { key: 'intro', label: 'Introduction', type: 'textarea', required: true, default: 'Thank you for the opportunity to propose a practical internship and project training program for your students. Neuronix Technology builds web and app solutions, AI and automation, cloud services, and electronics, IoT and embedded systems, and runs a mentored internship and training program for students and fresh graduates. We propose to bring that program to your campus, so that every participating student completes a real, working project under our training.', section: 'Introduction' },
+      { key: 'offerings', label: 'What we offer (one point per line)', type: 'textarea', required: true, default: proposalOfferings, section: 'What we offer' },
+      {
+        key: 'tracks', label: 'Training tracks', type: 'items', section: 'Training tracks', default: proposalTracks,
+        itemFields: [
+          { key: 'track', label: 'Track', type: 'text', required: true },
+          { key: 'learn', label: 'What students learn', type: 'textarea', required: true },
+          { key: 'sample', label: 'Sample project', type: 'textarea' },
+        ],
+      },
+      { key: 'steps', label: 'How the program runs (numbered steps)', type: 'clauses', default: proposalSteps, section: 'Program steps' },
+      { key: 'sections', label: 'Further sections (fees, responsibilities, next steps...)', type: 'clauses', default: proposalSections, section: 'Further sections' },
+      ...SIGNATORY,
     ],
   },
 };

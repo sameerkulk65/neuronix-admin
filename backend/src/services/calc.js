@@ -67,7 +67,20 @@ function mou(data) {
   };
 }
 
-const byType = { quotation, internshipLetter, internshipCertificate: certificate, offerLetter, mou };
+function proposal(data) {
+  const lines = (s) => String(s || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  const hasTracks = Array.isArray(data.tracks) && data.tracks.length > 0;
+  const hasSteps = Array.isArray(data.steps) && data.steps.length > 0;
+  const tracksNo = 2;
+  const stepsNo = hasTracks ? 3 : 2;
+  const sectionsStart = stepsNo + (hasSteps ? 1 : 0);
+  return {
+    offerItems: lines(data.offerings), hasTracks, hasSteps, tracksNo, stepsNo,
+    sectionList: (data.sections || []).map((s, i) => ({ no: sectionsStart + i, title: s.title, paras: lines(s.body) })),
+  };
+}
+
+const byType = { quotation, internshipLetter, internshipCertificate: certificate, offerLetter, mou, proposal };
 
 function compute(category, data) {
   return (byType[category] || (() => ({})))(data);
